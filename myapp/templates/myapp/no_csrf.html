@@ -1,0 +1,16 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<h1>Форма без CSRF токена</h1>
+
+<p>Эта форма отправится без токена. Django вернёт 403 Forbidden.</p>
+
+<form method="post">
+    <!-- csrf_token намеренно убран -->
+    <label>Автор</label>
+    <input type="text" name="author" value="test">
+    <label>Комментарий</label>
+    <textarea name="text" rows="3">test</textarea>
+    <button type="submit">Отправить без токена</button>
+</form>
+{% endblock %}

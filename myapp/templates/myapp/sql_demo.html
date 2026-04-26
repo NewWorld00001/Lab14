@@ -1,0 +1,42 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<h1>SQL Injection защита</h1>
+
+<div class="note">
+    Django ORM автоматически экранирует параметры запроса.
+    SQL Injection невозможен при использовании ORM.
+</div>
+
+<form method="get">
+    <label>Поиск по автору</label>
+    <input type="text" name="search" value="{{ search }}">
+    <button type="submit">Найти</button>
+</form>
+
+<hr>
+
+{% if search %}
+    <p>Запрос: <code>Comment.objects.filter(author__icontains="{{ search }}")</code></p>
+    {% if results %}
+        {% for c in results %}
+            <div class="card">
+                <strong>{{ c.author }}</strong>
+                <p>{{ c.text }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Ничего не найдено.</p>
+    {% endif %}
+{% endif %}
+
+<hr>
+
+<pre>
+Небезопасно:
+query = f"SELECT * FROM myapp_comment WHERE author = '{search}'"
+
+Безопасно (ORM):
+Comment.objects.filter(author__icontains=search)
+</pre>
+{% endblock %}

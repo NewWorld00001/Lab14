@@ -1,0 +1,41 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<h1>XSS защита</h1>
+
+<div class="note">
+    Введите <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code>
+    Django выведет это как текст, скрипт не выполнится.
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Автор</label>
+    <input type="text" name="author" required>
+    <label>Текст</label>
+    <textarea name="text" rows="3"></textarea>
+    <button type="submit">Отправить</button>
+</form>
+
+<hr>
+
+<h2>Результат</h2>
+{% if comments %}
+    {% for c in comments %}
+        <div class="card">
+            <strong>{{ c.author }}</strong>
+            <p>{{ c.text }}</p>
+            <small>{{ c.created_at }}</small>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Записей нет.</p>
+{% endif %}
+
+<hr>
+
+<pre>
+Безопасный вывод:   &#123;&#123; c.text &#125;&#125;
+Небезопасный вывод: &#123;&#123; c.text|safe &#125;&#125;
+</pre>
+{% endblock %}

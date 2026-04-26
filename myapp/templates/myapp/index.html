@@ -1,0 +1,35 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<h1>Форма с CSRF защитой</h1>
+
+<div class="note">
+    Форма защищена токеном <code>{% templatetag openblock %} csrf_token {% templatetag closeblock %}</code>.
+    Без него Django вернёт 403 Forbidden.
+</div>
+
+<h2>Добавить комментарий</h2>
+<form method="post">
+    {% csrf_token %}
+    <label>Автор</label>
+    {{ form.author }}
+    <label>Комментарий</label>
+    {{ form.text }}
+    <button type="submit">Отправить</button>
+</form>
+
+<hr>
+
+<h2>Комментарии</h2>
+{% if comments %}
+    {% for c in comments %}
+        <div class="card">
+            <strong>{{ c.author }}</strong>
+            <p>{{ c.text }}</p>
+            <small>{{ c.created_at }}</small>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Комментариев нет.</p>
+{% endif %}
+{% endblock %}
